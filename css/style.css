@@ -3403,6 +3403,31 @@ dialog[open] {
     color: var(--cor-texto-suave);
 }
 
+/* Planeamento: dá espaço às células e mantém as ações separadas. */
+.tabela-planeamento tbody td {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.tabela-planeamento tbody td + td,
+.tabela-planeamento thead th + th {
+    padding-left: 20px;
+}
+
+.tabela-planeamento .acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 280px;
+    white-space: normal;
+}
+
+.tabela-planeamento .acoes .btn + .btn {
+    margin-left: 0;
+}
+
 .ajuda-orcamento {
     margin: -8px 0 22px;
     line-height: 1.5;

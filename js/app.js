@@ -99,6 +99,8 @@ async function inicializarNavegacaoPlano() {
     const plano = resposta.dados.find((p) => Number(p.Id) === Number(resposta.idSelecionado));
     const contexto = document.getElementById('planoAtivo');
     if (contexto && plano) contexto.textContent = plano.Nome;
+    const contextoMenu = document.getElementById('planoAtivoMenu');
+    if (contextoMenu && plano) contextoMenu.textContent = `– ${plano.Nome}`;
     return true;
 }
 
@@ -146,6 +148,7 @@ function montarCabecalho(paginaAtual, nomeUtilizador, comMenu = true, tipoConta 
                     <button id="btnFecharMenu" type="button" aria-label="Fechar menu">×</button>
                 </div>
                 <p class="menu-titulo">${eAdmin ? 'Administração' : 'Plano ativo'}</p>
+                ${eAdmin ? '' : '<p id="planoAtivoMenu" class="menu-plano-ativo"></p>'}
                 <a class="link-trocar-plano" href="inicio.html">‹ Escolher outro plano</a>
                 ${linksPlano}
             </nav>` : ''}`;

@@ -1215,6 +1215,13 @@ header,
 
 .menu-lateral .menu-titulo { margin: 18px 12px 4px; }
 
+.menu-lateral .menu-plano-ativo {
+    margin: 0 12px 10px;
+    color: #fff;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
 .menu-lateral .link-trocar-plano { color: var(--cor-destaque); }
 
 .separador-catalogo td {

@@ -89,13 +89,18 @@ async function pedirApi(url, dados) {
 }
 
 // Inicialização comum a páginas dentro de um plano
-async function iniciarPagina(paginaAtual) {
+async function iniciarPagina(paginaAtual, comMenu = true) {
     const r = await pedirApi('../php/api/sessao.php');
     if (!r.ok) {
         window.location.href = 'login.html';
         return false;
     }
     const nome = r.nome || r.utilizador || 'Utilizador';
+
+    if (!comMenu) {
+        montarCabecalho(paginaAtual, nome, false, r.tipoConta || 'utilizador');
+        return r;
+    }
 
     const rPlano = await pedirApi('../php/api/planos.php', { acao: 'listar' });
     if (!rPlano.ok || !rPlano.idSelecionado) {
@@ -112,7 +117,7 @@ async function iniciarPagina(paginaAtual) {
         r.tipoConta || 'utilizador',
         plano ? plano.Nome : ''
     );
-    return true;
+    return r;
 }
 
 // Inicialização para páginas sem plano (login, registo, inicio, opcoes, conta)
@@ -124,5 +129,5 @@ async function iniciarPaginaSemPlano(paginaAtual) {
     }
     const nome = r.nome || r.utilizador || 'Utilizador';
     montarCabecalho(paginaAtual, nome, false, r.tipoConta || 'utilizador');
-    return true;
+    return r;
 }

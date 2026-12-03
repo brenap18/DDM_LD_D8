@@ -2051,6 +2051,11 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
     margin-top: 20px;
 }
 
+.painel-acao {
+    display: inline-flex;
+    margin-top: 20px;
+}
+
 .painel-membros-etiqueta {
     color: var(--cor-texto-suave);
     font-size: 0.76rem;

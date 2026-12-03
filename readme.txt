@@ -76,10 +76,11 @@ estrutura do projeto
 
 elementos do grupo
 
+- Grupo 8
 - Brena Picado - 2025175
 - Rúben Santos - 2025045
 
 links do projeto
 
-- GitHub: a acrescentar antes da entrega.
+- GitHub: https://github.com/brenap18/DDM_LD_D8
 - Jira: a acrescentar antes da entrega.

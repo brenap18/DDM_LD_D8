@@ -104,7 +104,13 @@ async function inicializarNavegacaoPlano() {
     return true;
 }
 
-function montarCabecalho(paginaAtual, nomeUtilizador, comMenu = true, tipoConta = 'utilizador') {
+function montarCabecalho(
+    paginaAtual,
+    nomeUtilizador,
+    comMenu = true,
+    tipoConta = 'utilizador',
+    nomePlano = ''
+) {
     const el = document.getElementById('cabecalho');
     const eAdmin = tipoConta === 'admin';
     if (eAdmin) document.body.classList.add('pagina-admin');
@@ -148,7 +154,7 @@ function montarCabecalho(paginaAtual, nomeUtilizador, comMenu = true, tipoConta 
                     <button id="btnFecharMenu" type="button" aria-label="Fechar menu">×</button>
                 </div>
                 <p class="menu-titulo">${eAdmin ? 'Administração' : 'Plano ativo'}</p>
-                ${eAdmin ? '' : '<p id="planoAtivoMenu" class="menu-plano-ativo"></p>'}
+                ${eAdmin ? '' : `<p id="planoAtivoMenu" class="menu-plano-ativo">${nomePlano ? `– ${esc(nomePlano)}` : ''}</p>`}
                 <a class="link-trocar-plano" href="inicio.html">‹ Escolher outro plano</a>
                 ${linksPlano}
             </nav>` : ''}`;

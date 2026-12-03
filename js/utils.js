@@ -105,7 +105,13 @@ async function iniciarPagina(paginaAtual) {
     }
 
     const plano = rPlano.dados.find((p) => Number(p.Id) === Number(rPlano.idSelecionado));
-    montarCabecalho(paginaAtual, nome, true, r.tipoConta || 'utilizador');
+    montarCabecalho(
+        paginaAtual,
+        nome,
+        true,
+        r.tipoConta || 'utilizador',
+        plano ? plano.Nome : ''
+    );
     return true;
 }
 

@@ -131,7 +131,7 @@ formPlano.addEventListener('submit', async (evento) => {
 });
 
 (async () => {
-    if (!await iniciarPagina('opcoes', false)) return;
+    if (!await iniciarPaginaSemPlano('opcoes')) return;
     mostrarTipoPlano();
     await carregarOpcoes();
 })();

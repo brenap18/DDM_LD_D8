@@ -97,6 +97,17 @@ async function iniciarPagina(paginaAtual, comMenu = true) {
     }
     const nome = r.nome || r.utilizador || 'Utilizador';
 
+    // A conta administrativa tem uma área própria e não deve tentar abrir
+    // páginas de planos, que pertencem exclusivamente aos utilizadores normais.
+    if (r.tipoConta === 'admin') {
+        montarCabecalho(paginaAtual, nome, false, 'admin');
+        if (paginaAtual !== 'utilizadores' && paginaAtual !== 'admin') {
+            window.location.replace('utilizadores.html');
+            return false;
+        }
+        return r;
+    }
+
     if (!comMenu) {
         montarCabecalho(paginaAtual, nome, false, r.tipoConta || 'utilizador');
         return r;
@@ -128,6 +139,13 @@ async function iniciarPaginaSemPlano(paginaAtual) {
         return false;
     }
     const nome = r.nome || r.utilizador || 'Utilizador';
+
+    // Impede que a conta administrativa visualize o conteúdo normal da app.
+    if (r.tipoConta === 'admin') {
+        window.location.replace('utilizadores.html');
+        return false;
+    }
+
     montarCabecalho(paginaAtual, nome, false, r.tipoConta || 'utilizador');
     return r;
 }

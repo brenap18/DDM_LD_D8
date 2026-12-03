@@ -16,17 +16,13 @@ try {
                  LEFT JOIN Utilizador uc ON uc.Id = t.IdCriadoPor
                  LEFT JOIN Utilizador ua ON ua.Id = t.IdAlteradoPor
                  WHERE t.IdPlano = :p
-                    OR (t.IdPlano IS NULL AND t.IdCriadoPor IN (
-                        SELECT IdUtilizador FROM UtilizadorPlano WHERE IdPlano = :p2
-                    ))
                  ORDER BY t.Nome"
             );
-            $stmt->execute([":p" => $idPlano, ":p2" => $idPlano]);
+            $stmt->execute([":p" => $idPlano]);
             $dados = $stmt->fetchAll();
             foreach ($dados as &$tipo) {
-                $tipo["Antigo"] = $tipo["IdPlano"] === null ? 1 : 0;
-                $tipo["OrigemCatalogo"] = $tipo["Antigo"] === 1 ? "antigo" : "plano";
-                $tipo["PodeEditar"] = $tipo["Antigo"] === 1 ? 0 : 1;
+                $tipo["OrigemCatalogo"] = "plano";
+                $tipo["PodeEditar"] = 1;
                 $tipo["NomeParaSelect"] = $tipo["Nome"];
             }
             unset($tipo);

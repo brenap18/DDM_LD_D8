@@ -17,10 +17,8 @@ try {
                     LEFT JOIN Utilizador uc ON uc.Id = a.IdCriadoPor
                     LEFT JOIN Utilizador ua ON ua.Id = a.IdAlteradoPor
                     WHERE a.IdPlano = :p
-                       OR (a.IdPlano IS NULL AND a.IdCriadoPor IN (
-                           SELECT IdUtilizador FROM UtilizadorPlano WHERE IdPlano = :p2
-                       ))";
-            $params = [":p" => $idPlano, ":p2" => $idPlano];
+                      AND t.IdPlano = :p_tipo";
+            $params = [":p" => $idPlano, ":p_tipo" => $idPlano];
             if (!empty($d["idTipo"])) {
                 $sql .= " AND a.IdTipoArtigo = :t";
                 $params[":t"] = inteiroObrigatorio($d, "idTipo", "Tipo de artigo");
@@ -29,9 +27,8 @@ try {
             $stmt->execute($params);
             $dados = $stmt->fetchAll();
             foreach ($dados as &$artigo) {
-                $artigo["Antigo"] = $artigo["IdPlano"] === null ? 1 : 0;
-                $artigo["OrigemCatalogo"] = $artigo["Antigo"] === 1 ? "antigo" : "plano";
-                $artigo["PodeEditar"] = $artigo["Antigo"] === 1 ? 0 : 1;
+                $artigo["OrigemCatalogo"] = "plano";
+                $artigo["PodeEditar"] = 1;
             }
             unset($artigo);
             sucesso(["dados" => $dados]);

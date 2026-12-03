@@ -6,38 +6,22 @@ async function carregar() {
     const r = await pedirApi(API, { acao: "listar" });
     if (!r.ok) return toast(r.erro, "erro");
 
-    const tiposPlano = r.dados.filter((t) => Number(t.Antigo) !== 1);
-    const tiposAntigos = r.dados.filter((t) => Number(t.Antigo) === 1);
-
     function linhaTipo(t) {
-        const antigo = Number(t.Antigo) === 1;
         return `
             <tr>
                 <td>${esc(t.Nome)}</td>
                 <td>
-                    <small class="meta">${antigo ? "Registo antigo" : `Criado por ${esc(t.CriadoPor || "—")}`} ${t.DataCriacao ? `· ${dataHora(t.DataCriacao)}` : ""}</small>
+                    <small class="meta">Criado por ${esc(t.CriadoPor || "—")} ${t.DataCriacao ? `· ${dataHora(t.DataCriacao)}` : ""}</small>
                     ${t.AlteradoPor ? `<br><small class="meta">Alterado por ${esc(t.AlteradoPor)} · ${dataHora(t.DataAlterado)}</small>` : ""}
                 </td>
                 <td class="acoes">
-                    ${antigo
-                        ? '<span class="meta">Antigo · só de leitura</span>'
-                        : `<button class="btn btn-secundario" data-editar="${t.Id}" data-nome="${esc(t.Nome)}">Editar</button>
-                           <button class="btn btn-perigo" data-apagar="${t.Id}">Apagar</button>`}
+                    <button class="btn btn-secundario" data-editar="${t.Id}" data-nome="${esc(t.Nome)}">Editar</button>
+                    <button class="btn btn-perigo" data-apagar="${t.Id}">Apagar</button>
                 </td>
             </tr>`;
     }
 
-    let html = "";
-    if (tiposAntigos.length) {
-        html += '<tr class="separador-catalogo"><td colspan="3">Registos antigos — não associados a um plano</td></tr>';
-        html += tiposAntigos.map(linhaTipo).join("");
-    }
-    if (tiposPlano.length) {
-        if (tiposAntigos.length) {
-            html += '<tr class="separador-catalogo"><td colspan="3">Tipos do plano</td></tr>';
-        }
-        html += tiposPlano.map(linhaTipo).join("");
-    }
+    const html = r.dados.map(linhaTipo).join("");
     $("#corpoTabela").innerHTML = html || '<tr><td colspan="3" class="vazio">Sem tipos de artigo neste plano. Adiciona um novo.</td></tr>';
 }
 
